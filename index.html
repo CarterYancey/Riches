@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Riches — A Game of Precious Strategy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">✦</span><div><h1>Riches</h1><p>A GAME OF PRECIOUS STRATEGY</p></div></div>
+      <div class="turn-banner"><span class="turn-dot"></span><div><small>Current turn</small><strong id="turn-name">Player 1</strong></div></div>
+      <div class="header-actions"><button class="icon-btn" id="rules-btn" aria-label="How to play">?</button><button class="new-game-btn" id="new-game-btn">↻ <span>New game</span></button></div>
+    </header>
+
+    <main class="game-grid">
+      <aside class="left-panel panel">
+        <section>
+          <p class="eyebrow">AVAILABLE</p>
+          <h2>Gem Bank</h2>
+          <p class="helper" id="bank-helper">Take up to 3 different gems, or 2 of one color.</p>
+          <div class="gem-bank" id="gem-bank"></div>
+          <button class="primary-btn" id="take-btn" disabled>Take selected gems <span>→</span></button>
+        </section>
+        <section class="nobles-section">
+          <p class="eyebrow">PATRONS OF THE ARTS</p>
+          <h2>Nobles</h2>
+          <div class="nobles" id="nobles"></div>
+        </section>
+      </aside>
+
+      <section class="board-area">
+        <div class="board-heading">
+          <div><p class="eyebrow">THE MARKETPLACE</p><h2>Development Cards</h2></div>
+          <div class="deck-key"><span><i class="deck-dot tier3"></i> Tier III</span><span><i class="deck-dot tier2"></i> Tier II</span><span><i class="deck-dot tier1"></i> Tier I</span></div>
+        </div>
+        <div id="market"></div>
+      </section>
+
+      <aside class="right-panel">
+        <div class="players" id="players"></div>
+        <section class="panel log-panel">
+          <div class="log-head"><div><p class="eyebrow">TABLE TALK</p><h2>Game Log</h2></div><span class="live">● LIVE</span></div>
+          <div id="game-log" class="game-log"></div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <dialog id="rules-dialog">
+    <button class="dialog-close" data-close>×</button>
+    <p class="eyebrow">QUICK GUIDE</p><h2>How to play Riches</h2>
+    <div class="rule-grid">
+      <div><b>01</b><h3>Collect gems</h3><p>Take three different gems, or take two of one color when at least four remain in the bank.</p></div>
+      <div><b>02</b><h3>Build your engine</h3><p>Buy cards with gems. Each card becomes a permanent discount for future purchases.</p></div>
+      <div><b>03</b><h3>Reserve wisely</h3><p>Reserve up to three cards and receive a gold joker, if one is available.</p></div>
+      <div><b>04</b><h3>Earn prestige</h3><p>Reach 15 points. The round finishes, then the player with the most prestige wins.</p></div>
+    </div>
+  </dialog>
+  <dialog id="overflow-dialog">
+    <p class="eyebrow">TOKEN LIMIT</p><h2>Return gems to the bank</h2>
+    <p class="helper">You may keep only 10 tokens. Select tokens to return.</p>
+    <div id="overflow-tokens" class="overflow-tokens"></div>
+    <button class="primary-btn" id="return-btn" disabled>Return selected gems</button>
+  </dialog>
+  <dialog id="winner-dialog">
+    <p class="eyebrow">THE FINAL TALLY</p><h2 id="winner-title">A fortune is won</h2><p id="winner-copy"></p>
+    <button class="primary-btn" id="winner-new">Begin a new game</button>
+  </dialog>
+  <script src="script.js"></script>
+</body>
+</html>
